@@ -62,6 +62,7 @@ export interface IStorage {
   getApplicantById(id: string): Promise<Applicant | undefined>;
   getApplicantByRegistrationId(registrationId: string): Promise<Applicant | undefined>;
   getApplicantByEmail(email: string): Promise<Applicant | undefined>;
+  getApplicantByMobile(mobile: string): Promise<Applicant | undefined>;
   updateApplicant(id: string, updates: Partial<Applicant>): Promise<Applicant>;
   deleteApplicant(id: string): Promise<void>;
   getApplicants(filters?: { status?: string; search?: string; limit?: number; offset?: number }): Promise<Applicant[]>;
@@ -243,6 +244,11 @@ export class DatabaseStorage implements IStorage {
 
   async getApplicantByEmail(email: string): Promise<Applicant | undefined> {
     const [applicant] = await db.select().from(applicants).where(eq(applicants.email, email));
+    return applicant;
+  }
+
+  async getApplicantByMobile(mobile: string): Promise<Applicant | undefined> {
+    const [applicant] = await db.select().from(applicants).where(eq(applicants.mobile, mobile));
     return applicant;
   }
 
